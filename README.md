@@ -1,11 +1,11 @@
 # liken-sh/.github
 
-The organization's profile, in [`profile/`](profile/README.md), and the
-settings of every repository under github.com/liken-sh that is neither a
-fork nor archived, managed with Terraform.
+This repository contains the [organization profile](profile/README.md)
+and the Terraform configuration for active repositories in `liken-sh`.
+It excludes forks and archived repositories.
 
-[`repositories.yaml`](repositories.yaml) lists the repositories and what
-each one sets beyond the standard.  The standard is:
+[`repositories.yaml`](repositories.yaml) lists the repositories and
+their exceptions to the following defaults.
 
 - Pull requests merge by squash, titled and described by the pull request,
   or by rebase, and never with a merge commit.  A merged branch is deleted.
@@ -60,20 +60,23 @@ archives rather than deletes a repository dropped from the list.
 
 ## CI
 
-A pull request plans, and a push to main applies, attaches a code
-security configuration to any repository that has none, and requires
-approval for forks' pull requests where it is not required.  A daily run
-fails when its plan has any change in it, or when either script finds
-something to change, which catches a setting changed by hand, an unlisted
-repository, and a GitHub App key that stopped working.
+On a pull request, CI runs `terraform plan` so reviewers can see
+which settings would change. On a push to `main`, CI applies the
+plan, assigns missing security configurations, and enables approval
+for pull requests from forks where necessary.
 
-The workflow acts as the `liken-sh-settings` GitHub App, which the
-organization owns and has installed on every repository.  The App has
-Administration read and write and Contents read on the repositories, and
-Administration read and write on the organization.  Each run makes a
-token of the App's that lasts an hour, from the App's client ID in the
-variable `SETTINGS_APP_CLIENT_ID` and its private key in the secret
-`SETTINGS_APP_PRIVATE_KEY`.  The key does not expire.  To replace it,
-generate a second key on the App's page, set the secret to it, and delete
-the first.  The other secrets are `STATE_ACCESS_KEY_ID` and
-`STATE_SECRET_ACCESS_KEY`, the bucket's access key.
+The daily check fails if Terraform or either script finds a change
+to make. This catches manual changes and unlisted repositories.
+The run also fails if the GitHub App can no longer authenticate.
+
+The organization owns the `liken-sh-settings` GitHub App and has
+installed it on every repository. The app has read and write access
+to Administration for the organization and its repositories, plus
+read access to repository Contents.
+
+Each workflow run requests a one-hour token using the client ID in
+`SETTINGS_APP_CLIENT_ID` and the private key in the
+`SETTINGS_APP_PRIVATE_KEY` secret. The key doesn't expire. To rotate
+it, generate another key on the app's page, update the secret, then
+delete the original key. The `STATE_ACCESS_KEY_ID` and
+`STATE_SECRET_ACCESS_KEY` secrets provide access to the state bucket.

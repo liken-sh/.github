@@ -10,12 +10,9 @@ machines, and the workloads. Each machine downloads a release, checks
 every byte against pinned digests, and writes it into the spare slot
 of an A/B pair, so a bad release rolls back with a reboot.
 
-Start here:
-
-* [`liken`](https://github.com/liken-sh/liken) is the whole project in
-  one repository: the code, the build, the plans, and the design
-  documents. It is written to be read.
-* [The manual](https://liken.sh/docs/) tells an operator how to
-  install liken and run a cluster.
-* [The release channel](https://releases.liken.sh) publishes every
-  release, its notices, and its sources.
+* [The manual](https://liken.sh/docs/) explains how to install
+  `liken` and run a cluster.
+* [The repository](https://github.com/liken-sh/liken) contains the
+  source code, build instructions, plans, and design documents.
+* [The release channel](https://releases.liken.sh) publishes each
+  release along with its notices and sources.
