@@ -40,10 +40,7 @@ resource "github_repository" "repository" {
   squash_merge_commit_message = "PR_BODY"
   allow_update_branch         = true
   delete_branch_on_merge      = true
-
-  # Auto-merge waits on a branch's rules, which a private repository on
-  # GitHub's Free plan cannot have, so GitHub keeps it off there.
-  allow_auto_merge = each.value.visibility == "public"
+  allow_auto_merge            = true
 
   # A new repository starts with one commit, so main exists for its ruleset.
   auto_init = true

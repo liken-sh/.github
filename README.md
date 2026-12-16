@@ -23,9 +23,9 @@ their exceptions to the following defaults.
   own.  The configurations themselves are edited in the organization's
   settings.
 
-The organization is on GitHub's Free plan, which has no organization
-rulesets, so each public repository has a ruleset of its own, and a
-private repository has none.
+Each repository has rulesets of its own, which follow its `tier` and
+`extra_checks`.  A private repository's rulesets and auto-merge need
+GitHub's Team plan, and an apply fails without it.
 
 ## Set by hand
 

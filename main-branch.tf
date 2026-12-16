@@ -1,4 +1,4 @@
-# One ruleset per public repository, named main, on its default branch.
+# One ruleset per repository, named main, on its default branch.
 # Every repository keeps a linear history that no one rewrites or deletes.
 # A repository in the pr tier also takes changes only through a pull
 # request whose "All checks passed" job succeeded. That job lists the
@@ -11,7 +11,7 @@ locals {
 }
 
 resource "github_repository_ruleset" "main" {
-  for_each = local.public
+  for_each = local.repositories
 
   name        = "main"
   repository  = github_repository.repository[each.key].name
