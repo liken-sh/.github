@@ -1,4 +1,4 @@
-# One ruleset per public repository, named tags, on every tag. Only the
+# One ruleset per repository, named tags, on every tag. Only the
 # repository's admins create, move, or delete a tag, so a token that can
 # push a branch cannot cut a release. liken's ci workflow publishes a
 # release for each tag that starts with 2. GitHub refuses the GitHub
@@ -10,7 +10,7 @@ locals {
 }
 
 resource "github_repository_ruleset" "tags" {
-  for_each = local.public
+  for_each = local.repositories
 
   name        = "tags"
   repository  = github_repository.repository[each.key].name

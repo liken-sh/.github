@@ -2,9 +2,8 @@
 # archived, and what it sets beyond the standard in repositories.tf and
 # main-branch.tf. An entry of {} takes the standard as it is.
 #
-#   visibility: private    The repository is private. GitHub's Free plan
-#                          gives a private repository no rulesets, so it
-#                          gets none.
+#   visibility: private    The repository is private. Its rulesets need
+#                          GitHub's Team plan.
 #   discussions: true      GitHub Discussions are on.
 #   tier: pr               Changes reach main only through a pull request
 #                          whose "All checks passed" job succeeded.
