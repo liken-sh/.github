@@ -60,8 +60,9 @@ archives rather than deletes a repository dropped from the list.
 
 ## CI
 
-On a pull request, CI runs `terraform plan` so reviewers can see
-which settings would change. On a push to `main`, CI applies the
+On a pull request, CI runs `terraform plan` and posts the plan as a
+comment on the pull request, which each run updates, so reviewers can
+see which settings would change. On a push to `main`, CI applies the
 plan, assigns missing security configurations, and enables approval
 for pull requests from forks where necessary.
 
